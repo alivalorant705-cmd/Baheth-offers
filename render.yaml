@@ -1,0 +1,25 @@
+# Render Blueprint — نشر مجاني لباحث العروض
+# في Render اختر New > Blueprint واربط مستودع GitHub، وRender يقرأ هذا الملف.
+services:
+  - type: web
+    name: baheth-offers
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: SEARCH_PROVIDER
+        value: tavily
+      # المفاتيح لا تُكتب هنا أبدًا: sync: false تعني أن Render يطلبها منك
+      # وقت إنشاء الخدمة، أو تعبّيها بنفسك في Environment.
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: BRAVE_API_KEY
+        sync: false
+      - key: SERPAPI_KEY
+        sync: false
+      - key: DEMO_MODE
+        value: "false"

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>باحث العروض</title>
+<meta name="theme-color" content="#16a34a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1 id="title">🛒 باحث العروض</h1>
+  <div class="toggles">
+    <button id="installBtn" hidden>📲 <span data-i18n="install">ثبّت التطبيق</span></button>
+    <button id="langBtn">🌐 English</button>
+    <button id="themeBtn">🌙 <span data-i18n="dark">أسود</span></button>
+  </div>
+</header>
+<section id="installBanner" class="install-banner" hidden aria-label="Install app">
+  <img src="icons/icon-192.png" alt="" width="56" height="56">
+  <div class="install-text">
+    <strong id="installTitle">ثبّت باحث العروض</strong>
+    <span id="installSub">افتحه من شاشة جوالك أو كمبيوترك مثل التطبيقات، بدون متجر.</span>
+  </div>
+  <button id="installNow" type="button">📲 ثبّت التطبيق</button>
+  <button id="installDismiss" type="button" aria-label="Dismiss">✖</button>
+</section>
+<div id="offline" class="banner" hidden></div>
+<div id="demoBanner" class="banner warn" hidden></div>
+<nav id="tabs" role="tablist"></nav>
+<main>
+  <form id="searchForm">
+    <input id="q" type="search" autocomplete="off">
+    <input id="city" type="text" autocomplete="off" hidden>
+    <button id="searchBtn" type="submit"></button>
+    <button id="cancelBtn" type="button" hidden></button>
+  </form>
+  <div id="examples"></div>
+  <div id="coffeeChips"></div>
+  <section id="history" hidden>
+    <div class="history-head">
+      <strong id="historyTitle"></strong>
+      <button id="clearHistoryBtn" type="button"></button>
+    </div>
+    <div id="historyList"></div>
+  </section>
+  <section id="filters" hidden></section>
+  <p id="status" role="status"></p>
+  <p id="understood"></p>
+  <section id="results"></section>
+  <section id="alternatives"></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

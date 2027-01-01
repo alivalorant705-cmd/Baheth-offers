@@ -1,0 +1,68 @@
+:root{--bg:#fff;--fg:#111;--card:#f6f7f6;--line:#ddd;--accent:#16a34a;--muted:#666}
+body.dark{--bg:#0b0b0b;--fg:#f5f5f5;--card:#1a1a1a;--line:#333;--muted:#aaa}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--fg)}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 12px;font-size:15px}
+#tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;padding:0 16px;max-width:860px;margin:auto}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tabs button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+main{padding:16px;max-width:860px;margin:auto}
+#searchForm{display:flex;gap:8px;flex-wrap:wrap}
+#q{flex:1 1 220px;font-size:18px;padding:12px;border:2px solid var(--accent);border-radius:12px;background:var(--bg);color:var(--fg)}
+#city{flex:0 1 160px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg)}
+#searchBtn{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700;padding:12px 18px}
+#cancelBtn{background:#dc2626;color:#fff;border-color:#dc2626}
+#examples,#coffeeChips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:13px;padding:5px 10px;border-radius:999px}
+.banner{margin:8px 16px;padding:10px;border-radius:10px;background:#fee2e2;color:#7f1d1d}
+.banner.warn{background:#fef9c3;color:#713f12}
+body.dark .banner{background:#450a0a;color:#fecaca}
+body.dark .banner.warn{background:#422006;color:#fde68a}
+#understood{color:var(--accent);font-weight:600}
+#status{color:var(--muted)}
+/* Wide, short offer cards: photo on one side, text beside it */
+.card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:10px 12px;margin:8px 0;text-decoration:none;color:var(--fg)}
+.card img{width:72px;height:72px;object-fit:contain;border-radius:10px;background:#fff;flex:0 0 auto}
+.card .noimg{width:72px;height:72px;display:grid;place-items:center;font-size:30px;flex:0 0 auto}
+.card .body{flex:1;min-width:0}
+.card .store{font-size:13px;color:var(--muted)}
+.card .name{font-weight:600;overflow-wrap:anywhere}
+.card .meta{font-size:13px;color:var(--muted)}
+.card .side{text-align:center;flex:0 0 auto}
+.price{font-size:20px;font-weight:800;color:var(--accent);white-space:nowrap}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff}
+.badge.alt{background:#d97706}
+.open{display:inline-block;margin-top:6px;background:var(--accent);color:#fff;padding:6px 12px;border-radius:9px;font-size:14px}
+.hero{border:2px solid var(--accent)}
+#filters{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+#filters label{display:block;margin:6px 0}
+#filters input[type="number"],#filters select{max-width:100%;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+#filters input[type="number"]{width:110px}
+code.code{font-size:18px;font-weight:800;letter-spacing:1px}
+
+/* Prominent PWA install banner, shown when the browser offers installation */
+.install-banner{position:sticky;top:8px;z-index:20;display:flex;align-items:center;gap:12px;
+  margin:8px 16px;padding:12px 14px;border:2px solid var(--accent);border-radius:16px;
+  background:var(--card);color:var(--fg);box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.install-banner[hidden]{display:none}
+.install-banner img{border-radius:12px;flex:0 0 auto}
+.install-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.install-text strong{font-size:18px}
+.install-text span{color:var(--muted);font-size:14px}
+#installNow{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:800;padding:12px 16px;white-space:nowrap}
+#installDismiss{padding:8px 10px}
+@media (max-width:560px){#tabs{grid-template-columns:repeat(3,1fr)}#tabs button{padding:8px 4px;font-size:13px}.install-banner{flex-wrap:wrap}.install-text{flex-basis:calc(100% - 80px)}#installNow{flex:1}}
+
+/* Search history: re-run a past search, delete one, or delete them all */
+#history{margin-top:14px}
+.history-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#clearHistoryBtn{border-color:#dc2626;color:#dc2626;font-weight:700}
+body.dark #clearHistoryBtn{color:#f87171;border-color:#f87171}
+#historyList{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.history-item{display:inline-flex;align-items:center;gap:2px}
+.history-del{font-size:12px;padding:4px 7px;border-radius:999px;color:#dc2626;border-color:#dc2626}
+body.dark .history-del{color:#f87171;border-color:#f87171}
