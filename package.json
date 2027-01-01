@@ -1,6 +1,6 @@
 {
   "name": "baheth-offers",
-  "version": "1.4.4",
+  "version": "1.4.5",
   "description": "باحث العروض — تطبيق يدور العروض ويرتبها من الأرخص",
   "type": "module",
   "private": true,

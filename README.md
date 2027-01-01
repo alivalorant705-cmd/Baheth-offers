@@ -147,6 +147,27 @@ git remote add origin https://github.com/USERNAME/baheth-offers.git
 git push -u origin main
 ```
 
+## النشر المجاني على Vercel (الموقع كامل بالمتصفح)
+
+المشروع جاهز لـ Vercel: الواجهة الثابتة من `public/` تُخدم من الجذر،
+والبحث والصحة والأيقونات دوال في `api/` (`search.mjs` و`health.mjs`
+و`icon.mjs`)، وملف `vercel.json` يحوّل `/icons/*.png` لدالة الأيقونات
+لأن صور PNG الثنائية غير مرفوعة على GitHub. نسخة Render والخادم المحلي
+(`server.mjs`) تبقى شغالة كما هي.
+
+1. ارفع الكود على GitHub، وتأكد أن `vercel.json` ومجلد `api/` و`public/`
+   في أعلى المستودع
+2. من [vercel.com](https://vercel.com) أنشئ مشروعًا جديدًا من مستودع
+   `baheth-offers`، بإعدادات: Framework Preset = **Other**،
+   Root Directory = الجذر (`.`، بدون تغيير)، وبدون Build/Output مخصص
+   (اتركها فارغة/افتراضية؛ `vercel.json` فيه `"framework": null`)
+3. في **Settings > Environment Variables** أضف متغيرًا واحدًا فقط:
+   `TAVILY_API_KEY` = مفتاح Tavily اللي نسخته
+   (`SEARCH_PROVIDER=tavily` و`DEMO_MODE=false` اختيارية، لأن الكود
+   يفترض Tavily عند وجود المفتاح والوضع التجريبي مطفي افتراضيًا)
+4. اضغط **Deploy** وانتظر، ثم افتح رابط `*.vercel.app` وجرّب بحث «قهوة»
+   وزر تثبيت التطبيق؛ و`/api/health` لازم يرجع `providerConfigured: true`
+
 ## النشر المجاني على Render (الموقع كامل بالمتصفح)
 
 المشروع فيه ملف `render.yaml` جاهز (Blueprint)، فالنشر خطواته قصيرة:
