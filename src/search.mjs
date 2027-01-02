@@ -199,7 +199,7 @@ export async function searchOffers({ q, category, city = "" }) {
   }
 
   const SOCIAL = /(tiktok\.com|instagram\.com|youtube\.com|youtu\.be|facebook\.com|x\.com|twitter\.com|snapchat\.com)/i;
-  const FOREIGN = /\.(sg|my|id|ph|vn|th|in|pk|bd|lk)(\/|$)|fairprice|ntuc/i;
+  const FOREIGN = /\.(sg|my|id|ph|vn|th|in|pk|bd|lk|ae|kw|qa|bh|om|eg|jo)(\/|$)|fairprice|ntuc/i;
   const wantsStocks = /سهم|أسهم|تداول|بورصة/.test(q);
   let offers = raw.filter((o) => !BLOCKED.test(`${o.title} ${o.snippet || ""}`) &&
     (wantsStocks || !FINANCE.test(`${o.title} ${o.snippet || ""} ${o.url || ""}`)) && !FOREIGN.test(o.url || "") && !SOCIAL.test(o.url || ""));
