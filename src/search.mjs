@@ -198,9 +198,10 @@ export async function searchOffers({ q, category, city = "" }) {
     });
   }
 
+  const FOREIGN = /\.(sg|my|id|ph|vn|th|in|pk|bd|lk)(\/|$)|fairprice|ntuc/i;
   const wantsStocks = /سهم|أسهم|تداول|بورصة/.test(q);
   let offers = raw.filter((o) => !BLOCKED.test(`${o.title} ${o.snippet || ""}`) &&
-    (wantsStocks || !FINANCE.test(`${o.title} ${o.snippet || ""} ${o.url || ""}`)));
+    (wantsStocks || !FINANCE.test(`${o.title} ${o.snippet || ""} ${o.url || ""}`)) && !FOREIGN.test(o.url || ""));
   if (expansion.storeOnly) {
     const s = expansion.storeOnly.toLowerCase();
     offers = offers.filter((o) => `${o.store} ${o.title}`.toLowerCase().includes(s) ||
