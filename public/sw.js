@@ -1,6 +1,6 @@
 // Service worker: caches the app shell so the interface opens offline.
 // Search (/api/) always goes to the network — prices are never cached.
-const CACHE = "baheth-offers-v8";
+const CACHE = "baheth-offers-v9";
 const SHELL = ["./", "index.html", "styles.css", "app.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => {

@@ -2,7 +2,7 @@
 const I18N = {
   ar: { title:"🛒 باحث العروض", install:"ثبّت التطبيق",
     installTitle:"ثبّت باحث العروض", installSub:"افتحه من شاشة جوالك أو كمبيوترك مثل التطبيقات، بدون متجر.", installLater:"لاحقًا", dark:"أسود", light:"أبيض",
-    placeholder:"اكتب المنتج… مثال: كلوركس", city:"مدينتك / حيّك (اختياري)",
+    placeholder:"اكتب المنتج… مثال: كلوركس", city:"🏠 موقع البيت: مدينتك / حيّك",
     search:"دوّر على الأرخص", searching:"جاري البحث…", cancel:"✖ إلغاء",
     cancelled:"✖ تم إلغاء البحث، تقدر تبحث من جديد", understood:"💡 فهمتها:",
     historyTitle:"🕘 سجل البحث", clearHistory:"🗑️ احذف سجل البحث",
@@ -34,7 +34,7 @@ const I18N = {
       baby:["حفاضة","بامبرز","رضاعة","عربية أطفال"],art:["ألوان مائية","فابير كاستل","كانفس","كراسة رسم"],sports:["كرة قدم","نايك","دمبل","حذاء رياضي"]} },
   en: { title:"🛒 Offers Finder", install:"Install app",
     installTitle:"Install Offers Finder", installSub:"Open it from your phone or computer screen like an app, no store needed.", installLater:"Later", dark:"Dark", light:"Light",
-    placeholder:"Type a product… e.g. Clorox", city:"Your city / district (optional)",
+    placeholder:"Type a product… e.g. Clorox", city:"🏠 Home location: city / district",
     search:"Find the cheapest", searching:"Searching…", cancel:"✖ Cancel",
     cancelled:"✖ Search cancelled — you can search again", understood:"💡 Understood:",
     historyTitle:"🕘 Search history", clearHistory:"🗑️ Delete search history",
@@ -150,7 +150,8 @@ function applyChrome() {
   $("themeBtn").innerHTML = theme === "dark" ? `☀️ ${t().light}` : `🌙 ${t().dark}`;
   $("q").placeholder = t().placeholder;
   $("city").placeholder = t().city;
-  $("city").hidden = category !== "food";
+  if (!$("city").value) $("city").value = localStorage.getItem("homeLocation") || "";
+  $("city").hidden = false;
   $("installTitle").textContent = t().installTitle;
   $("installSub").textContent = t().installSub;
   $("installNow").textContent = `📲 ${t().install}`;
@@ -322,6 +323,7 @@ $("searchForm").onsubmit = async (e) => {
   $("searchBtn").disabled = true; $("searchBtn").textContent = t().searching;
   $("cancelBtn").hidden = false; $("status").textContent = "";
   try {
+    localStorage.setItem("homeLocation", $("city").value.trim());
     const params = new URLSearchParams({ q, category, city: $("city").value.trim() });
     const r = await fetch(`/api/search?${params}`, { signal: controller.signal });
     const data = await r.json();
