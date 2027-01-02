@@ -172,6 +172,19 @@ function updateOffline() {
   $("offline").hidden = navigator.onLine;
   $("offline").textContent = t().offline;
 }
+if ($("locBtn") && $("locBtn").addEventListener) $("locBtn").addEventListener("click", () => {
+  if (!navigator.geolocation) return;
+  $("locBtn").textContent = "⏳";
+  navigator.geolocation.getCurrentPosition(async (pos) => {
+    try {
+      const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&localityLanguage=ar`);
+      const j = await r.json();
+      const place = [j.city || j.locality, j.principalSubdivision].filter(Boolean).join(" ");
+      if (place) { $("city").value = place; localStorage.setItem("homeLocation", place); }
+    } catch {}
+    $("locBtn").textContent = "📍";
+  }, () => { $("locBtn").textContent = "📍"; });
+});
 addEventListener("online", updateOffline);
 addEventListener("offline", updateOffline);
 

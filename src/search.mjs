@@ -147,8 +147,7 @@ async function verifyPrice(offer) {
     if (!r.ok) return offer;
     const text = (await r.text()).slice(0, 400000).replace(/<[^>]+>/g, " ");
     const found = extractPriceSAR(text);
-    if (offer.price == null && found != null) { offer.price = found; offer.priceVerified = true; }
-    else if (found != null && Math.abs(found - offer.price) < 0.01) offer.priceVerified = true;
+    if (found != null) { offer.price = found; offer.priceVerified = true; }
   } catch { /* stays unverified */ }
   return offer;
 }
