@@ -69,6 +69,9 @@ function enrichCategory(category, offer) {
 
 // Ready-made game accounts and loot boxes are never surfaced.
 const BLOCKED = /(حساب\s*(جاهز|للبيع)|بيع\s*حساب|account\s*for\s*sale|buy\s*account|loot\s*box|صندوق\s*حظ)/i;
+// Stock-market / finance pages are never shopping offers (unless the user
+// explicitly searched for أسهم).
+const FINANCE = /(شراء\s*(ال)?أسهم|بيع\s*(ال)?أسهم|سعر\s*السهم|أسهم\s*(شركة|اليوم|السعودية)|تداول|البورصة|سوق\s*الأسهم|مؤشر\s*تاسي|tadawul|stock\s*(price|market)|buy\s*shares|share\s*price|investing\.com|tradingview|argaam|أرقام.*سهم)/i;
 
 function domainOf(url) {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
@@ -135,7 +138,7 @@ async function providerSearch(query, category = "") {
 // Best-effort price verification: fetch the offer page and check the same
 // price appears there. Any failure leaves priceVerified=false (⚠️ in UI).
 async function verifyPrice(offer) {
-  if (offer.price == null || !/^https:\/\//.test(offer.url || "")) return offer;
+  if (!/^https:\/\//.test(offer.url || "")) return offer;
   try {
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 4000);
@@ -144,7 +147,8 @@ async function verifyPrice(offer) {
     if (!r.ok) return offer;
     const text = (await r.text()).slice(0, 400000).replace(/<[^>]+>/g, " ");
     const found = extractPriceSAR(text);
-    if (found != null && Math.abs(found - offer.price) < 0.01) offer.priceVerified = true;
+    if (offer.price == null && found != null) { offer.price = found; offer.priceVerified = true; }
+    else if (found != null && Math.abs(found - offer.price) < 0.01) offer.priceVerified = true;
   } catch { /* stays unverified */ }
   return offer;
 }
@@ -172,7 +176,7 @@ export async function searchOffers({ q, category, city = "" }) {
         return enrichCategory(cat, base);
       });
   } else {
-    const query = `${expansion.expanded} ${CATEGORY_HINT[cat] || ""} ${city}`.trim();
+    const query = `${expansion.expanded} ${CATEGORY_HINT[cat] || ""} ${city} -أسهم -تداول -بورصة`.trim();
     const results = await providerSearch(query, cat);
     if (results === null) {
       return { configured: false, demo: false, category: cat, understoodAs: expansion.understoodAs, exact: [], alternatives: [] };
@@ -194,7 +198,9 @@ export async function searchOffers({ q, category, city = "" }) {
     });
   }
 
-  let offers = raw.filter((o) => !BLOCKED.test(`${o.title} ${o.snippet || ""}`));
+  const wantsStocks = /سهم|أسهم|تداول|بورصة/.test(q);
+  let offers = raw.filter((o) => !BLOCKED.test(`${o.title} ${o.snippet || ""}`) &&
+    (wantsStocks || !FINANCE.test(`${o.title} ${o.snippet || ""} ${o.url || ""}`)));
   if (expansion.storeOnly) {
     const s = expansion.storeOnly.toLowerCase();
     offers = offers.filter((o) => `${o.store} ${o.title}`.toLowerCase().includes(s) ||
@@ -206,7 +212,7 @@ export async function searchOffers({ q, category, city = "" }) {
     if (cls === "exact") exact.push(o);
     else if (cls === "alternative") alternatives.push({ ...o, differentVersion: true });
   }
-  if (!demoMode) await Promise.all(exact.slice(0, 8).map(verifyPrice));
+  if (!demoMode) await Promise.all([...exact, ...alternatives].slice(0, 16).map(verifyPrice));
   return {
     configured: true, demo: demoMode, category: cat,
     understoodAs: expansion.understoodAs,

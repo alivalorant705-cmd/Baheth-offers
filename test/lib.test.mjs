@@ -384,3 +384,9 @@ test("كرة فيفا في الرياضة كرة حقيقية، وفيفا في 
   const barca = { title: "كرة قدم FC Barcelona برشلونة مقاس 5", store: "الشمس والرمال", snippet: "", price: 119 };
   assert.equal(isVideoGameOffer(barca), false);
 });
+
+test("price extraction covers riyal symbol and page price fields", () => {
+  assert.equal(extractPriceSAR("﷼ 49.99"), 49.99);
+  assert.equal(extractPriceSAR('{"price": 129.00}'), 129);
+  assert.equal(extractPriceSAR("السعر: 75"), 75);
+});

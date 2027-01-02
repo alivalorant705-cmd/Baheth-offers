@@ -623,8 +623,10 @@ export function isLocalStore(nameOrDomain = "") {
 export function extractPriceSAR(text = "") {
   const t = String(text).replace(/,/g, "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
   const m =
-    t.match(/(?:SAR|ر\.?\s?س|ريال)\s*([0-9]+(?:\.[0-9]{1,2})?)/i) ||
-    t.match(/([0-9]+(?:\.[0-9]{1,2})?)\s*(?:SAR|ر\.?\s?س|ريال)/i);
+    t.match(/(?:SAR|SR|ر\.?\s?س|ريال|﷼)\s*:?\s*([0-9]+(?:\.[0-9]{1,2})?)/i) ||
+    t.match(/([0-9]+(?:\.[0-9]{1,2})?)\s*(?:SAR|SR|ر\.?\s?س|ريال|﷼)/i) ||
+    t.match(/"(?:price|sale_price|current_price)"\s*:\s*"?([0-9]+(?:\.[0-9]{1,2})?)/i) ||
+    t.match(/(?:السعر|سعر البيع|الآن بسعر)\s*:?\s*([0-9]+(?:\.[0-9]{1,2})?)/i);
   if (!m) return null;
   const v = parseFloat(m[1]);
   return Number.isFinite(v) && v > 0 && v < 100000 ? v : null;
