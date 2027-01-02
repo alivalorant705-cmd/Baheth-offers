@@ -640,7 +640,7 @@ export function extractPriceSAR(text = "") {
     t.match(/(?:السعر|سعر البيع|الآن بسعر)\s*:?\s*([0-9]+(?:\.[0-9]{1,2})?)/i);
   if (!m) return null;
   const v = parseFloat(m[1]);
-  return Number.isFinite(v) && v > 0 && v < 100000 ? v : null;
+  return Number.isFinite(v) && v > 0 && v < 100000 && !(v >= 2015 && v <= 2035 && Number.isInteger(v)) ? v : null;
 }
 
 export function sortOffers(offers) {
