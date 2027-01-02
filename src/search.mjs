@@ -71,7 +71,7 @@ function enrichCategory(category, offer) {
 const BLOCKED = /(حساب\s*(جاهز|للبيع)|بيع\s*حساب|account\s*for\s*sale|buy\s*account|loot\s*box|صندوق\s*حظ)/i;
 // Stock-market / finance pages are never shopping offers (unless the user
 // explicitly searched for أسهم).
-const FINANCE = /(شراء\s*(ال)?أسهم|بيع\s*(ال)?أسهم|سعر\s*السهم|أسهم\s*(شركة|اليوم|السعودية)|تداول|البورصة|سوق\s*الأسهم|مؤشر\s*تاسي|tadawul|stock\s*(price|market)|buy\s*shares|share\s*price|investing\.com|tradingview|argaam|أرقام.*سهم|lightyear\.com|nasdaq\.com|marketwatch|bloomberg|finance\.yahoo|stockanalysis|companiesmarketcap|macrotrends|wsj\.com\/market|\/stock\/|\/stocks\/)/i;
+const FINANCE = /(شراء\s*(ال)?أسهم|بيع\s*(ال)?أسهم|سعر\s*السهم|أسهم\s*(شركة|اليوم|السعودية)|تداول|البورصة|سوق\s*الأسهم|مؤشر\s*تاسي|tadawul|stock\s*(price|market)|buy\s*shares|share\s*price|valuation|simplywall|zacks|seekingalpha|fool\.com|investing\.com|tradingview|argaam|أرقام.*سهم|lightyear\.com|nasdaq\.com|marketwatch|bloomberg|finance\.yahoo|stockanalysis|companiesmarketcap|macrotrends|wsj\.com\/market|\/stock\/|\/stocks\/)/i;
 
 function domainOf(url) {
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
@@ -212,7 +212,7 @@ export async function searchOffers({ q, category, city = "" }) {
     if (cls === "exact") exact.push(o);
     else if (cls === "alternative") alternatives.push({ ...o, differentVersion: true });
   }
-  if (!demoMode) await Promise.all([...exact, ...alternatives].slice(0, 16).map(verifyPrice));
+  if (!demoMode) await Promise.all([...exact, ...alternatives].slice(0, 24).map(verifyPrice));
   return {
     configured: true, demo: demoMode, category: cat,
     understoodAs: expansion.understoodAs,
